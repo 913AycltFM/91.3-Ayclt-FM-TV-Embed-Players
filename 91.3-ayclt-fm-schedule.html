@@ -1,0 +1,330 @@
+<section class="ayclt-schedules">
+
+  <div class="ayclt-schedules-header">
+    <span class="ayclt-schedules-label">ON AIR PROGRAMMING</span>
+    <h2>Radio Schedules</h2>
+    <p>See what's playing across all four 91.3 Ayclt FM stations.</p>
+  </div>
+
+  <div class="ayclt-schedule-tabs" role="tablist" aria-label="Station schedules">
+
+    <button type="button" class="ayclt-tab active"
+      id="tab-fm" role="tab" aria-selected="true"
+      aria-controls="schedule-fm" tabindex="0"
+      data-target="fm">
+      91.3 Ayclt FM
+    </button>
+
+    <button type="button" class="ayclt-tab"
+      id="tab-hd2" role="tab" aria-selected="false"
+      aria-controls="schedule-hd2" tabindex="-1"
+      data-target="hd2">
+      91.3 Ayclt FM HD2
+    </button>
+
+    <button type="button" class="ayclt-tab"
+      id="tab-hd3" role="tab" aria-selected="false"
+      aria-controls="schedule-hd3" tabindex="-1"
+      data-target="hd3">
+      91.3 Ayclt FM HD3
+    </button>
+
+    <button type="button" class="ayclt-tab"
+      id="tab-hd4" role="tab" aria-selected="false"
+      aria-controls="schedule-hd4" tabindex="-1"
+      data-target="hd4">
+      91.3 Ayclt FM HD4
+    </button>
+
+  </div>
+
+  <div class="ayclt-schedule-content">
+
+    <div id="schedule-fm" class="ayclt-schedule-panel"
+      role="tabpanel" aria-labelledby="tab-fm">
+      <iframe
+        src="https://radio.913aycltfm.com/public/91.3_ayclt_fm/schedule/embed?theme=dark"
+        title="91.3 Ayclt FM Schedule"
+        loading="eager">
+      </iframe>
+    </div>
+
+    <div id="schedule-hd2" class="ayclt-schedule-panel"
+      role="tabpanel" aria-labelledby="tab-hd2" hidden>
+      <iframe
+        src="https://radio.913aycltfm.com/public/91.3_ayclt_fm_hd2/schedule/embed?theme=dark"
+        title="91.3 Ayclt FM HD2 Schedule"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div id="schedule-hd3" class="ayclt-schedule-panel"
+      role="tabpanel" aria-labelledby="tab-hd3" hidden>
+      <iframe
+        src="https://radio.913aycltfm.com/public/91.3_ayclt_fm_hd3/schedule/embed?theme=dark"
+        title="91.3 Ayclt FM HD3 Schedule"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div id="schedule-hd4" class="ayclt-schedule-panel"
+      role="tabpanel" aria-labelledby="tab-hd4" hidden>
+      <iframe
+        src="https://radio.913aycltfm.com/public/91.3_ayclt_fm_hd4/schedule/embed?theme=dark"
+        title="91.3 Ayclt FM HD4 Schedule"
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+
+  <div class="ayclt-schedules-footer">
+    <span>91.3 Ayclt FM</span>
+    <span>La Marque TX #1 Hit Music Station</span>
+  </div>
+
+</section>
+
+<style>
+.ayclt-schedules {
+  --blue: #5162e6;
+  --purple: #71349a;
+  --red: #860431;
+  --light: #e6f2fa;
+  --dark: #171321;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 25px;
+  box-sizing: border-box;
+  color: var(--light);
+  font-family: Arial, Helvetica, sans-serif;
+
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(81,98,230,.14), transparent 45%),
+    radial-gradient(ellipse at 90% 0%, rgba(134,4,49,.13), transparent 45%),
+    var(--dark);
+
+  border: 1px solid rgba(230,242,250,.09);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* Header */
+
+.ayclt-schedules-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.ayclt-schedules-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #a99aff;
+}
+
+.ayclt-schedules-header h2 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 800;
+  color: #fff;
+}
+
+.ayclt-schedules-header p {
+  margin: 8px 0 0;
+  color: rgba(230,242,250,.65);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Station tabs */
+
+.ayclt-schedule-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.ayclt-schedule-tabs .ayclt-tab {
+  padding: 11px 20px;
+  min-height: 42px;
+  border: 1px solid rgba(230,242,250,.12);
+  border-radius: 30px;
+  background: rgba(255,255,255,.055);
+  color: rgba(230,242,250,.8);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.ayclt-schedule-tabs .ayclt-tab:hover {
+  color: #fff;
+  border-color: var(--purple);
+  background: rgba(113,52,154,.2);
+}
+
+.ayclt-schedule-tabs .ayclt-tab.active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(110deg,
+    var(--blue), var(--purple), var(--red));
+  box-shadow: 0 4px 14px rgba(81,98,230,.25);
+}
+
+.ayclt-schedule-tabs .ayclt-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Schedule iframe */
+
+.ayclt-schedule-content {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #000;
+  border: 1px solid rgba(230,242,250,.10);
+}
+
+.ayclt-schedule-panel[hidden] {
+  display: none;
+}
+
+.ayclt-schedule-panel iframe {
+  display: block;
+  width: 100%;
+  height: 680px;
+  border: 0;
+  background: #000;
+}
+
+/* Footer */
+
+.ayclt-schedules-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  color: rgba(230,242,250,.5);
+  font-size: 11px;
+}
+
+.ayclt-schedules-footer span:first-child {
+  color: #b9b0ff;
+  font-weight: 700;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .ayclt-schedules {
+    padding: 20px;
+    margin: 20px auto;
+  }
+
+  .ayclt-schedule-panel iframe {
+    height: 620px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .ayclt-schedules {
+    padding: 15px 11px;
+    margin: 15px auto;
+    border-radius: 12px;
+  }
+
+  .ayclt-schedules-header {
+    margin-bottom: 17px;
+  }
+
+  .ayclt-schedule-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ayclt-schedule-tabs .ayclt-tab {
+    width: 100%;
+    padding: 11px 6px;
+    font-size: 12px;
+  }
+
+  .ayclt-schedule-panel iframe {
+    height: 560px;
+  }
+
+  .ayclt-schedules-footer {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const container = document.querySelector(".ayclt-schedules");
+  if (!container) return;
+
+  const tabs = Array.from(
+    container.querySelectorAll(".ayclt-tab")
+  );
+
+  const panels = Array.from(
+    container.querySelectorAll(".ayclt-schedule-panel")
+  );
+
+  function showSchedule(tab) {
+    const target = tab.dataset.target;
+
+    tabs.forEach(button => {
+      const selected = button === tab;
+
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+
+    panels.forEach(panel => {
+      panel.hidden = panel.id !== "schedule-" + target;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showSchedule(tab));
+
+    tab.addEventListener("keydown", event => {
+      let nextIndex = index;
+
+      if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      showSchedule(tabs[nextIndex]);
+    });
+  });
+})();
+</script>
