@@ -1,0 +1,180 @@
+<footer class="ayclt-footer">
+  <div class="ayclt-footer-inner">
+
+    <div class="ayclt-footer-brand">
+      <a href="https://www.913aycltfm.com/" class="ayclt-footer-name">
+        91.3 <span>Ayclt FM</span>
+      </a>
+      <p>La Marque TX #1 Hit Music Station</p>
+    </div>
+
+    <div class="ayclt-footer-social">
+      <a href="https://www.facebook.com/913AycltFM"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Facebook">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png" alt="">
+      </a>
+
+      <a href="https://www.instagram.com/91.3aycltfm/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Instagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="">
+      </a>
+
+      <a href="https://www.tiktok.com/@913aycltfm"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="TikTok">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/TikTok_logo.svg" alt="">
+      </a>
+
+      <a href="https://twitter.com/913AycltFM"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="X">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/X_logo_2023.svg" alt="">
+      </a>
+
+      <a href="https://www.youtube.com/channel/UCxGFH0jglc2Lj5N593LjdMA"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="YouTube">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png" alt="">
+      </a>
+    </div>
+
+  </div>
+
+  <div class="ayclt-footer-bottom">
+    <span>© <span id="ayclt-footer-year"></span> 91.3 Ayclt FM. All rights reserved.</span>
+  </div>
+</footer>
+
+<style>
+.ayclt-footer {
+  --blue: #5162e6;
+  --purple: #71349a;
+  --red: #860431;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px 20px 12px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(81,98,230,.13), transparent 45%),
+    radial-gradient(ellipse at 85% 0%, rgba(134,4,49,.13), transparent 45%),
+    #171321;
+  color: #e6f2fa;
+  font-family: inherit;
+}
+
+.ayclt-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ayclt-footer-brand {
+  min-width: 0;
+}
+
+.ayclt-footer-name {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.ayclt-footer-name span {
+  background: linear-gradient(90deg, #5162e6, #71349a, #e04b70);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ayclt-footer-brand p {
+  margin: 4px 0 0;
+  color: rgba(230,242,250,.68);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ayclt-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ayclt-footer-social a {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(230,242,250,.14);
+  border-radius: 9px;
+  background: rgba(255,255,255,.045);
+  transition: transform .2s ease, background .2s ease,
+              border-color .2s ease;
+}
+
+.ayclt-footer-social a:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg,
+    rgba(81,98,230,.25),
+    rgba(113,52,154,.25),
+    rgba(134,4,49,.25));
+  border-color: rgba(113,52,154,.8);
+}
+
+.ayclt-footer-social img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: block;
+}
+
+.ayclt-footer-bottom {
+  max-width: 1200px;
+  margin: 15px auto 0;
+  padding-top: 11px;
+  border-top: 1px solid rgba(230,242,250,.10);
+  text-align: center;
+  color: rgba(230,242,250,.48);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .ayclt-footer {
+    padding: 18px 14px 11px;
+  }
+
+  .ayclt-footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 13px;
+  }
+
+  .ayclt-footer-name {
+    font-size: 18px;
+  }
+
+  .ayclt-footer-social {
+    gap: 12px;
+  }
+
+  .ayclt-footer-bottom {
+    margin-top: 13px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  var year = document.getElementById("ayclt-footer-year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+})();
+</script>
