@@ -1,0 +1,676 @@
+<div id="ayclt-hd4-player">
+  <style>
+    #ayclt-hd4-player {
+      --blue: #5162e6;
+      --purple: #71349a;
+      --red: #860431;
+      --light: #e6f2fa;
+      --dark: #171321;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      color: var(--light);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #ayclt-hd4-player * { box-sizing: border-box; }
+
+    #ayclt-hd4-player .player {
+      padding: 26px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, var(--blue), var(--purple) 52%, var(--red));
+      box-shadow: 0 12px 35px rgba(0,0,0,.22);
+    }
+
+    #ayclt-hd4-player .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    #ayclt-hd4-player .brand h2 {
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    #ayclt-hd4-player .brand p {
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      margin: 5px 0 0;
+    }
+
+    #ayclt-hd4-player .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,0,0,.22);
+      color: #fff;
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    #ayclt-hd4-player .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff405b;
+      box-shadow: 0 0 10px #ff405b;
+    }
+
+    #ayclt-hd4-player .main-content {
+      display: grid;
+      grid-template-columns: minmax(180px, 270px) 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    #ayclt-hd4-player .artwork {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 17px;
+      background: rgba(0,0,0,.2);
+      box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    }
+
+    #ayclt-hd4-player .now-label {
+      color: rgba(255,255,255,.8);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 9px;
+    }
+
+    #ayclt-hd4-player .song-title {
+      color: #fff;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      margin: 0 0 9px;
+    }
+
+    #ayclt-hd4-player .song-artist {
+      color: rgba(255,255,255,.85);
+      font-size: 17px;
+      margin: 0 0 22px;
+    }
+
+    #ayclt-hd4-player .controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    #ayclt-hd4-player .play-button {
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--red);
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ayclt-hd4-player .play-button:hover {
+      transform: scale(1.06);
+    }
+
+    #ayclt-hd4-player .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #fff;
+    }
+
+    #ayclt-hd4-player .volume {
+      width: 110px;
+      accent-color: #fff;
+      cursor: pointer;
+    }
+
+    #ayclt-hd4-player .status {
+      min-height: 18px;
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    #ayclt-hd4-player .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+      margin-top: 20px;
+    }
+
+    #ayclt-hd4-player .info-card,
+    #ayclt-hd4-player .recent {
+      padding: 21px;
+      border-radius: 15px;
+      background: var(--dark);
+      min-width: 0;
+    }
+
+    #ayclt-hd4-player .card-label,
+    #ayclt-hd4-player .recent-heading {
+      color: #a9b7ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    #ayclt-hd4-player .info-title {
+      color: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 7px;
+      overflow-wrap: anywhere;
+    }
+
+    #ayclt-hd4-player .info-description {
+      color: #c5c5d0;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    #ayclt-hd4-player .info-time {
+      color: #a9b7ff;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    #ayclt-hd4-player .recent {
+      margin-top: 20px;
+    }
+
+    #ayclt-hd4-player .track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      min-width: 0;
+    }
+
+    #ayclt-hd4-player .track:last-child { border-bottom: 0; }
+
+    #ayclt-hd4-player .track img {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: #343044;
+    }
+
+    #ayclt-hd4-player .track-text { min-width: 0; }
+
+    #ayclt-hd4-player .track-title {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    #ayclt-hd4-player .track-artist {
+      color: #aaaabd;
+      font-size: 12px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    #ayclt-hd4-player .empty {
+      color: #aaaabd;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      #ayclt-hd4-player .player { padding: 18px; }
+
+      #ayclt-hd4-player .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      #ayclt-hd4-player .artwork {
+        max-width: 250px;
+        margin: 0 auto;
+      }
+
+      #ayclt-hd4-player .song-information { text-align: center; }
+
+      #ayclt-hd4-player .controls { justify-content: center; }
+
+      #ayclt-hd4-player .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <section class="player">
+    <div class="brand">
+      <div>
+        <h2>91.3 Ayclt FM HD4</h2>
+        <p>La Marque Texas #1 Hit Music Station</p>
+      </div>
+
+      <div class="on-air-badge">
+        <span class="live-dot"></span>
+        ON AIR
+      </div>
+    </div>
+
+    <div class="main-content">
+      <img
+        id="hd4-artwork"
+        class="artwork"
+        src="https://radio.913aycltfm.com/static/img/default.png"
+        alt="Now playing album artwork"
+      >
+
+      <div class="song-information">
+        <div class="now-label">NOW PLAYING</div>
+
+        <h3 id="hd4-song-title" class="song-title">Loading song...</h3>
+        <p id="hd4-song-artist" class="song-artist">91.3 Ayclt FM HD4</p>
+
+        <div class="controls">
+          <button
+            type="button"
+            id="hd4-play-button"
+            class="play-button"
+            aria-label="Play radio"
+          >▶</button>
+
+          <div class="volume-wrap">
+            <span aria-hidden="true">🔊</span>
+            <input
+              id="hd4-volume"
+              class="volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.8"
+              aria-label="Volume"
+            >
+          </div>
+        </div>
+
+        <div id="hd4-status" class="status" aria-live="polite">
+          Ready to play.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-grid">
+    <section class="info-card">
+      <div class="card-label">ON AIR</div>
+      <h3 id="hd4-onair-title" class="info-title">Checking schedule...</h3>
+      <p id="hd4-onair-dj" class="info-description">Loading DJ information...</p>
+      <div id="hd4-onair-time" class="info-time"></div>
+    </section>
+
+    <section class="info-card">
+      <div class="card-label">UP NEXT</div>
+      <h3 id="hd4-upnext-title" class="info-title">91.3 Ayclt FM HD4</h3>
+      <p id="hd4-upnext-description" class="info-description">La Marque Texas #1 Hit Music Station</p>
+      <div id="hd4-upnext-time" class="info-time"></div>
+    </section>
+  </div>
+
+  <section class="recent">
+    <div class="recent-heading">RECENTLY PLAYED</div>
+    <div id="hd4-recent-list">
+      <div class="empty">Loading recently played tracks...</div>
+    </div>
+  </section>
+
+  <audio id="hd4-audio" preload="none"></audio>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const BASE = "https://radio.913aycltfm.com";
+      const NOW_PLAYING_URL =
+        BASE + "/api/nowplaying/91.3_ayclt_fm_hd4";
+      const SCHEDULE_URL =
+        BASE + "/api/station/91.3_ayclt_fm_hd4/schedule";
+      const STREAM_URL =
+        BASE + "/listen/91.3_ayclt_fm_hd4/website";
+
+      const STATION_NAME = "91.3 Ayclt FM HD4";
+      const STATION_SLOGAN = "La Marque Texas #1 Hit Music Station";
+
+      const root = document.getElementById("ayclt-hd4-player");
+      if (!root || root.dataset.initialized === "true") return;
+      root.dataset.initialized = "true";
+
+      const $ = (id) => root.querySelector("#" + id);
+      const audio = $("hd4-audio");
+      const playButton = $("hd4-play-button");
+      const volume = $("hd4-volume");
+
+      const DEFAULT_ART =
+        "https://radio.913aycltfm.com/static/img/default.png";
+
+      let liveDj = "";
+      let requestVersion = 0;
+
+      async function getJSON(url) {
+        const response = await fetch(url, {
+          method: "GET",
+          cache: "no-store",
+          headers: { Accept: "application/json" }
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        return response.json();
+      }
+
+      function status(message) {
+        $("hd4-status").textContent = message;
+      }
+
+      function formatTime(value) {
+        if (!value) return "";
+
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      function artwork(song) {
+        return song && song.art ? song.art : DEFAULT_ART;
+      }
+
+      function renderHistory(history) {
+        const container = $("hd4-recent-list");
+        container.replaceChildren();
+
+        const tracks = Array.isArray(history)
+          ? history.slice(0, 5)
+          : [];
+
+        if (!tracks.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No recently played tracks available.";
+          container.appendChild(empty);
+          return;
+        }
+
+        tracks.forEach((item) => {
+          const song = item.song || item;
+
+          const row = document.createElement("div");
+          row.className = "track";
+
+          const image = document.createElement("img");
+          image.src = artwork(song);
+          image.alt = "Track artwork";
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = DEFAULT_ART;
+          };
+
+          const text = document.createElement("div");
+          text.className = "track-text";
+
+          const title = document.createElement("div");
+          title.className = "track-title";
+          title.textContent = song.title || "Unknown title";
+
+          const artist = document.createElement("div");
+          artist.className = "track-artist";
+          artist.textContent = song.artist || "Unknown artist";
+
+          text.append(title, artist);
+          row.append(image, text);
+          container.appendChild(row);
+        });
+      }
+
+      async function updateNowPlaying() {
+        const version = requestVersion;
+
+        try {
+          const data = await getJSON(NOW_PLAYING_URL);
+
+          if (version !== requestVersion) return;
+
+          const station = Array.isArray(data) ? data[0] : data;
+          if (!station) throw new Error("No station data returned");
+
+          const now = station.now_playing || {};
+          const song = now.song || {};
+
+          $("hd4-song-title").textContent =
+            song.title || "No song information available";
+
+          $("hd4-song-artist").textContent =
+            song.artist || STATION_NAME;
+
+          $("hd4-artwork").src = artwork(song);
+          $("hd4-artwork").onerror = () => {
+            $("hd4-artwork").src = DEFAULT_ART;
+          };
+
+          liveDj = station.live && station.live.streamer_name
+            ? station.live.streamer_name
+            : "";
+
+          if (now.is_live && liveDj) {
+            status("Live now with " + liveDj);
+          } else {
+            status("Streaming " + STATION_NAME);
+          }
+
+          renderHistory(station.song_history || []);
+
+          const djElement = $("hd4-onair-dj");
+          if (djElement.dataset.scheduleDj !== "true") {
+            djElement.textContent = liveDj
+              ? "Live with " + liveDj
+              : STATION_SLOGAN;
+          }
+
+        } catch (error) {
+          if (version !== requestVersion) return;
+          console.error("HD4 Now Playing API error:", error);
+          $("hd4-song-title").textContent =
+            "Song information unavailable";
+          $("hd4-song-artist").textContent = STATION_NAME;
+          status("Unable to load Now Playing information. Retrying...");
+        }
+      }
+
+      function startTime(event) {
+        if (event.start_timestamp) {
+          return Number(event.start_timestamp) * 1000;
+        }
+        return event.start ? new Date(event.start).getTime() : NaN;
+      }
+
+      function endTime(event) {
+        if (event.end_timestamp) {
+          return Number(event.end_timestamp) * 1000;
+        }
+        return event.end ? new Date(event.end).getTime() : NaN;
+      }
+
+      function nameOf(event) {
+        return event.title || event.name || "Scheduled programming";
+      }
+
+      async function updateSchedule() {
+        const version = requestVersion;
+
+        try {
+          const data = await getJSON(SCHEDULE_URL);
+          if (version !== requestVersion) return;
+
+          const events = Array.isArray(data) ? data : [];
+          const now = Date.now();
+
+          const current = events.find((event) => {
+            if (event.is_now === true) return true;
+
+            const start = startTime(event);
+            const end = endTime(event);
+
+            return Number.isFinite(start) &&
+              Number.isFinite(end) &&
+              start <= now && end > now;
+          });
+
+          const upcoming = events
+            .filter((event) => {
+              const start = startTime(event);
+              return Number.isFinite(start) && start > now;
+            })
+            .sort((a, b) => startTime(a) - startTime(b));
+
+          if (current) {
+            $("hd4-onair-title").textContent = nameOf(current);
+
+            const dj = current.type === "streamer"
+              ? nameOf(current)
+              : liveDj;
+
+            const djElement = $("hd4-onair-dj");
+            djElement.textContent = dj
+              ? "Live with " + dj
+              : current.type === "playlist"
+                ? "Scheduled playlist"
+                : STATION_SLOGAN;
+
+            djElement.dataset.scheduleDj = "true";
+
+            const start = formatTime(current.start);
+            const end = formatTime(current.end);
+
+            $("hd4-onair-time").textContent =
+              start && end ? start + " – " + end : "";
+          } else {
+            $("hd4-onair-title").textContent = STATION_NAME;
+
+            const djElement = $("hd4-onair-dj");
+            djElement.textContent = liveDj
+              ? "Live with " + liveDj
+              : STATION_SLOGAN;
+
+            djElement.dataset.scheduleDj = "false";
+            $("hd4-onair-time").textContent = "";
+          }
+
+          if (upcoming.length) {
+            const next = upcoming[0];
+
+            $("hd4-upnext-title").textContent = nameOf(next);
+
+            $("hd4-upnext-description").textContent =
+              next.type === "streamer"
+                ? "Coming up on " + STATION_NAME
+                : "More great music coming your way";
+
+            $("hd4-upnext-time").textContent =
+              "Starts at " + formatTime(next.start);
+          } else {
+            $("hd4-upnext-title").textContent = STATION_NAME;
+            $("hd4-upnext-description").textContent = STATION_SLOGAN;
+            $("hd4-upnext-time").textContent = "";
+          }
+
+        } catch (error) {
+          if (version !== requestVersion) return;
+          console.error("HD4 schedule API error:", error);
+          $("hd4-onair-title").textContent = "Schedule unavailable";
+          $("hd4-onair-dj").textContent =
+            "Unable to load station schedule.";
+          $("hd4-onair-time").textContent = "";
+          $("hd4-upnext-title").textContent = STATION_NAME;
+          $("hd4-upnext-description").textContent = STATION_SLOGAN;
+          $("hd4-upnext-time").textContent = "";
+        }
+      }
+
+      playButton.addEventListener("click", async () => {
+        if (audio.paused) {
+          try {
+            status("Connecting to " + STATION_NAME + "...");
+            await audio.play();
+          } catch (error) {
+            console.error("HD4 audio playback error:", error);
+            status("Unable to start playback. Please try again.");
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener("playing", () => {
+        playButton.textContent = "Ⅱ";
+        playButton.setAttribute("aria-label", "Pause radio");
+        status("Now playing " + STATION_NAME);
+      });
+
+      audio.addEventListener("pause", () => {
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Play radio");
+      });
+
+      audio.addEventListener("waiting", () => {
+        status("Buffering audio...");
+      });
+
+      audio.addEventListener("error", () => {
+        status("Audio stream error. Please try again.");
+      });
+
+      volume.addEventListener("input", () => {
+        audio.volume = Number(volume.value);
+      });
+
+      audio.volume = Number(volume.value);
+      audio.src = STREAM_URL;
+
+      async function refreshAll() {
+        requestVersion++;
+        await Promise.all([
+          updateNowPlaying(),
+          updateSchedule()
+        ]);
+      }
+
+      refreshAll();
+
+      setInterval(updateNowPlaying, 15000);
+      setInterval(updateSchedule, 60000);
+    })();
+  </script>
+</div>
