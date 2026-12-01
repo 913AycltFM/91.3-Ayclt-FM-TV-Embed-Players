@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101a">
+  <title>91.3 Ayclt FM TV — Live Television</title>
+
+  <style>
+    :root {
+      --blue: #5162e6;
+      --purple: #71349a;
+      --red: #860431;
+      --background: #0b0a12;
+      --panel: #171522;
+      --panel-light: #211e30;
+      --text: #ffffff;
+      --muted: #aaa6bb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(81,98,230,.16), transparent 40%),
+        radial-gradient(ellipse at 90% 10%, rgba(134,4,49,.15), transparent 35%),
+        var(--background);
+    }
+
+    #ayclt-tv-player {
+      width: 100%;
+      max-width: 1550px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    /* HEADER */
+
+    .tv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      background: rgba(23,21,34,.94);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 17px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    }
+
+    .tv-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tv-logo {
+      width: 49px;
+      height: 49px;
+      flex: 0 0 49px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--red));
+      color: white;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 5px 20px rgba(81,98,230,.3);
+    }
+
+    .tv-brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .tv-brand p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+    }
+
+    .tv-header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tv-live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 30px;
+      background: rgba(227,27,53,.13);
+      border: 1px solid rgba(227,27,53,.3);
+      color: #ff526a;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .tv-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4055;
+      box-shadow: 0 0 12px #ff4055;
+      animation: livePulse 1.5s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    /* PLAYER AREA */
+
+    .tv-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tv-player-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 4px 13px;
+    }
+
+    .tv-player-heading h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+
+    .tv-channel-number {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tv-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 330px);
+      min-height: 240px;
+      background: #000;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow:
+        0 15px 50px rgba(0,0,0,.45),
+        0 0 0 1px rgba(255,255,255,.02);
+    }
+
+    .tv-screen video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .tv-screen:fullscreen {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+
+    .tv-screen:fullscreen video {
+      object-fit: contain;
+    }
+
+    /* CHANNEL BAR */
+
+    .tv-channel-section {
+      margin-top: 22px;
+    }
+
+    .tv-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tv-section-heading h2 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.7px;
+    }
+
+    .tv-section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .tv-buttons {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .tv-buttons button {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+      min-height: 83px;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1d1a2a, #15131f);
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: .2s ease;
+    }
+
+    .tv-buttons button:hover {
+      transform: translateY(-3px);
+      background: var(--panel-light);
+      border-color: rgba(113,52,154,.8);
+    }
+
+    .tv-buttons button:focus-visible {
+      outline: 2px solid #a78bfa;
+      outline-offset: 3px;
+    }
+
+    .tv-buttons button.active {
+      background: linear-gradient(135deg, rgba(81,98,230,.3), rgba(113,52,154,.25), rgba(134,4,49,.22));
+      border-color: #8065ed;
+      box-shadow: 0 0 18px rgba(81,98,230,.18);
+    }
+
+    .tv-buttons button.active::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4055;
+      box-shadow: 0 0 9px #ff4055;
+    }
+
+    .tv-button-number {
+      color: #9c91c2;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .tv-button-name {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .tv-buttons button.active .tv-button-number {
+      color: #c4b5fd;
+    }
+
+    /* CURRENT CHANNEL INFORMATION */
+
+    .tv-now-watching {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-top: 17px;
+      padding: 13px 17px;
+      background: rgba(23,21,34,.9);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+    }
+
+    .tv-now-label {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.7px;
+      margin-bottom: 5px;
+    }
+
+    .tv-now-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .tv-playback-status {
+      color: #aaa6bb;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    /* FOOTER */
+
+    .tv-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 13px 4px 3px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #777387;
+      font-size: 10px;
+    }
+
+    .tv-footer strong {
+      color: #fff;
+      letter-spacing: .5px;
+    }
+
+    .tv-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tv-footer-mark {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--red));
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1050px) {
+      .tv-buttons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .tv-screen {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 650px) {
+      #ayclt-tv-player {
+        padding: 10px;
+      }
+
+      .tv-header {
+        padding: 12px;
+        border-radius: 12px;
+      }
+
+      .tv-logo {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        font-size: 12px;
+      }
+
+      .tv-brand {
+        gap: 10px;
+      }
+
+      .tv-brand h1 {
+        font-size: 16px;
+      }
+
+      .tv-brand p {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .tv-live {
+        padding: 7px 9px;
+        font-size: 9px;
+      }
+
+      .tv-screen {
+        min-height: 190px;
+        border-radius: 11px;
+      }
+
+      .tv-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .tv-buttons button {
+        min-height: 66px;
+        padding: 10px;
+      }
+
+      .tv-button-name {
+        font-size: 11px;
+      }
+
+      .tv-now-watching {
+        padding: 11px;
+      }
+
+      .tv-now-name {
+        font-size: 12px;
+      }
+
+      .tv-playback-status {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .tv-brand h1 {
+        font-size: 14px;
+      }
+
+      .tv-live {
+        font-size: 8px;
+        gap: 5px;
+      }
+
+      .tv-screen {
+        min-height: 160px;
+      }
+    }
+
+    @media (max-height: 600px) and (min-width: 651px) {
+      #ayclt-tv-player {
+        padding: 8px 14px;
+      }
+
+      .tv-header {
+        padding: 9px 15px;
+        margin-bottom: 8px;
+      }
+
+      .tv-logo {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+      }
+
+      .tv-brand p {
+        display: none;
+      }
+
+      .tv-player-heading {
+        padding-bottom: 6px;
+      }
+
+      .tv-screen {
+        max-height: 55vh;
+        min-height: 150px;
+      }
+
+      .tv-channel-section {
+        margin-top: 10px;
+      }
+
+      .tv-section-heading {
+        margin-bottom: 7px;
+      }
+
+      .tv-buttons button {
+        min-height: 52px;
+        padding: 8px;
+        gap: 5px;
+      }
+
+      .tv-now-watching {
+        margin-top: 8px;
+        padding: 8px 12px;
+      }
+
+      .tv-footer {
+        margin-top: 8px;
+        padding-top: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main id="ayclt-tv-player">
+
+    <!-- STATION HEADER -->
+    <header class="tv-header">
+      <div class="tv-brand">
+        <div class="tv-logo">913</div>
+
+        <div>
+          <h1>91.3 Ayclt FM TV</h1>
+          <p>LA MARQUE TX #1 HIT MUSIC STATION</p>
+        </div>
+      </div>
+
+      <div class="tv-header-right">
+        <div class="tv-live">
+          <span class="tv-live-dot"></span>
+          LIVE TV
+        </div>
+      </div>
+    </header>
+
+    <div class="tv-main">
+
+      <!-- VIDEO PLAYER -->
+      <div class="tv-player-heading">
+        <h2>LIVE TELEVISION</h2>
+        <span class="tv-channel-number" id="tv-channel-number">
+          CHANNEL 01
+        </span>
+      </div>
+
+      <section class="tv-screen" aria-label="Live television player">
+        <video
+          id="tv-frame"
+          controls
+          playsinline
+          webkit-playsinline
+          preload="none">
+        </video>
+      </section>
+
+      <!-- CHANNEL SELECTION -->
+      <section class="tv-channel-section" aria-label="Channel selection">
+
+        <div class="tv-section-heading">
+          <h2>EXPLORE OUR CHANNELS</h2>
+          <span>6 Channels Available</span>
+        </div>
+
+        <div class="tv-buttons">
+
+          <button class="active" type="button"
+            data-channel="0" aria-pressed="true">
+            <span class="tv-button-number">CHANNEL 01</span>
+            <span class="tv-button-name">91.3 Ayclt FM</span>
+          </button>
+
+          <button type="button"
+            data-channel="1" aria-pressed="false">
+            <span class="tv-button-number">CHANNEL 02</span>
+            <span class="tv-button-name">91.3 Ayclt FM HD2</span>
+          </button>
+
+          <button type="button"
+            data-channel="2" aria-pressed="false">
+            <span class="tv-button-number">CHANNEL 03</span>
+            <span class="tv-button-name">91.3 Ayclt FM HD3</span>
+          </button>
+
+          <button type="button"
+            data-channel="3" aria-pressed="false">
+            <span class="tv-button-number">CHANNEL 04</span>
+            <span class="tv-button-name">91.3 Ayclt FM HD4</span>
+          </button>
+
+          <button type="button"
+            data-channel="4" aria-pressed="false">
+            <span class="tv-button-number">CHANNEL 05</span>
+            <span class="tv-button-name">Live Studio Cam</span>
+          </button>
+
+          <button type="button"
+            data-channel="5" aria-pressed="false">
+            <span class="tv-button-number">CHANNEL 06</span>
+            <span class="tv-button-name">Mobile Studio Cam</span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- CURRENT CHANNEL STATUS -->
+      <section class="tv-now-watching">
+        <div>
+          <div class="tv-now-label">NOW WATCHING</div>
+          <div class="tv-now-name" id="tv-now-name">
+            91.3 Ayclt FM
+          </div>
+        </div>
+
+        <div class="tv-playback-status"
+          id="tv-playback-status" aria-live="polite">
+          Connecting to channel...
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="tv-footer">
+      <div class="tv-footer-brand">
+        <span class="tv-footer-mark"></span>
+        <strong>91.3 Ayclt FM</strong>
+      </div>
+
+      <span>La Marque TX #1 Hit Music Station</span>
+      <span>© All Rights Reserved</span>
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const root = document.getElementById("ayclt-tv-player");
+
+      if (!root || root.dataset.initialized === "true") return;
+      root.dataset.initialized = "true";
+
+      const channels = [
+        {
+          name: "91.3 Ayclt FM",
+          url: "https://tv.913aycltfm.com/memfs/d3db6896-53bb-4e0e-b3a6-0d5922d9c2ee.m3u8"
+        },
+        {
+          name: "91.3 Ayclt FM HD2",
+          url: "https://tv.913aycltfm.com/memfs/4a0f78a8-605e-4d77-bef3-856a0be6b864.m3u8"
+        },
+        {
+          name: "91.3 Ayclt FM HD3",
+          url: "https://tv.913aycltfm.com/memfs/82b79fbe-496d-4dd8-b4a2-47ecc8580448.m3u8"
+        },
+        {
+          name: "91.3 Ayclt FM HD4",
+          url: "https://tv.913aycltfm.com/memfs/82b79fbe-496d-4dd8-b4a2-47ecc8580448.m3u8"
+        },
+        {
+          name: "Live Studio Cam",
+          url: "https://tv.913aycltfm.com/memfs/810e35d3-d0c9-4d33-9b18-5878d0277a23.m3u8"
+        },
+        {
+          name: "Mobile Studio Cam",
+          url: "https://tv.913aycltfm.com/memfs/8ec7bda8-0ae8-4d41-83f9-68e140c17757.m3u8"
+        }
+      ];
+
+      const video = root.querySelector("#tv-frame");
+      const buttons = root.querySelectorAll(".tv-buttons button");
+      const channelName = root.querySelector("#tv-now-name");
+      const channelNumber = root.querySelector("#tv-channel-number");
+      const playbackStatus = root.querySelector("#tv-playback-status");
+
+      let hls = null;
+      let selectedChannel = -1;
+
+      function setStatus(message) {
+        playbackStatus.textContent = message;
+      }
+
+      function destroyHls() {
+        if (hls) {
+          hls.destroy();
+          hls = null;
+        }
+      }
+
+      function updateButtons(index) {
+        buttons.forEach(function (button) {
+          const selected =
+            Number(button.dataset.channel) === index;
+
+          button.classList.toggle("active", selected);
+          button.setAttribute(
+            "aria-pressed",
+            selected ? "true" : "false"
+          );
+        });
+      }
+
+      function selectChannel(index) {
+        const channel = channels[index];
+
+        if (!channel || index === selectedChannel) return;
+
+        selectedChannel = index;
+
+        destroyHls();
+
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+
+        channelName.textContent = channel.name;
+        channelNumber.textContent =
+          "CHANNEL " + String(index + 1).padStart(2, "0");
+
+        updateButtons(index);
+        setStatus("Connecting to " + channel.name + "...");
+
+        if (window.Hls && Hls.isSupported()) {
+          hls = new Hls({
+            enableWorker: true,
+            lowLatencyMode: true,
+            backBufferLength: 30
+          });
+
+          hls.on(Hls.Events.MEDIA_ATTACHED, function () {
+            hls.loadSource(channel.url);
+          });
+
+          hls.on(Hls.Events.MANIFEST_PARSED, function () {
+            setStatus("Ready — press play to watch");
+          });
+
+          hls.on(Hls.Events.ERROR, function (event, data) {
+            if (!data.fatal) return;
+
+            console.error("HLS playback error:", data);
+
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+              setStatus("Stream connection lost. Retrying...");
+              hls.startLoad();
+            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+              setStatus("Recovering video playback...");
+              hls.recoverMediaError();
+            } else {
+              setStatus("Unable to play this channel.");
+              destroyHls();
+            }
+          });
+
+          hls.attachMedia(video);
+
+        } else if (
+          video.canPlayType("application/vnd.apple.mpegurl")
+        ) {
+          video.src = channel.url;
+          video.addEventListener("loadedmetadata", function () {
+            setStatus("Ready — press play to watch");
+          }, { once: true });
+
+        } else {
+          setStatus("This browser does not support HLS playback.");
+          return;
+        }
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectChannel(Number(button.dataset.channel));
+        });
+      });
+
+      video.addEventListener("playing", function () {
+        setStatus("Now playing live television");
+      });
+
+      video.addEventListener("waiting", function () {
+        setStatus("Buffering video...");
+      });
+
+      video.addEventListener("pause", function () {
+        if (selectedChannel >= 0 && !video.ended) {
+          setStatus("Playback paused");
+        }
+      });
+
+      video.addEventListener("error", function () {
+        setStatus("Video playback error. Check the stream.");
+      });
+
+      // Load the first channel without autoplay.
+      selectChannel(0);
+
+    })();
+  </script>
+
+</body>
+</html>
