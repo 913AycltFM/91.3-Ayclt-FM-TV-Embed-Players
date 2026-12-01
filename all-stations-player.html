@@ -1,0 +1,827 @@
+<div id="ayclt-radio-player">
+  <style>
+    #ayclt-radio-player {
+      --blue: #5162e6;
+      --purple: #71349a;
+      --red: #860431;
+      --light: #e6f2fa;
+      --dark: #171321;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      color: var(--light);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #ayclt-radio-player * {
+      box-sizing: border-box;
+    }
+
+    #ayclt-radio-player .ayclt-player {
+      padding: 26px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, var(--blue), var(--purple) 52%, var(--red));
+      box-shadow: 0 12px 35px rgba(0,0,0,.22);
+    }
+
+    #ayclt-radio-player .ayclt-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    #ayclt-radio-player .ayclt-brand h2 {
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    #ayclt-radio-player .ayclt-brand p {
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      margin: 5px 0 0;
+    }
+
+    #ayclt-radio-player .ayclt-live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,0,0,.22);
+      color: #fff;
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    #ayclt-radio-player .ayclt-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff405b;
+      box-shadow: 0 0 10px #ff405b;
+    }
+
+    #ayclt-radio-player .ayclt-main {
+      display: grid;
+      grid-template-columns: minmax(180px, 270px) 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    #ayclt-radio-player .ayclt-artwork {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 17px;
+      background: rgba(0,0,0,.2);
+      box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    }
+
+    #ayclt-radio-player .ayclt-now-label {
+      color: rgba(255,255,255,.8);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 9px;
+    }
+
+    #ayclt-radio-player .ayclt-song-title {
+      color: #fff;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      margin: 0 0 9px;
+    }
+
+    #ayclt-radio-player .ayclt-song-artist {
+      color: rgba(255,255,255,.85);
+      font-size: 17px;
+      margin: 0 0 22px;
+    }
+
+    #ayclt-radio-player .ayclt-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    #ayclt-radio-player .ayclt-play {
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--red);
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s, background .2s;
+    }
+
+    #ayclt-radio-player .ayclt-play:hover {
+      transform: scale(1.06);
+      background: var(--light);
+    }
+
+    #ayclt-radio-player .ayclt-volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #fff;
+    }
+
+    #ayclt-radio-player .ayclt-volume {
+      width: 110px;
+      accent-color: #fff;
+      cursor: pointer;
+    }
+
+    #ayclt-radio-player .ayclt-station-wrap {
+      margin-top: 22px;
+    }
+
+    #ayclt-radio-player .ayclt-station-wrap label {
+      display: block;
+      color: rgba(255,255,255,.85);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    #ayclt-radio-player .ayclt-station {
+      width: 100%;
+      max-width: 320px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 9px;
+      background: rgba(15,10,35,.35);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #ayclt-radio-player .ayclt-station option {
+      color: #171321;
+      background: #fff;
+    }
+
+    #ayclt-radio-player .ayclt-status {
+      min-height: 18px;
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    #ayclt-radio-player .ayclt-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+      margin-top: 20px;
+    }
+
+    #ayclt-radio-player .ayclt-info-card {
+      padding: 21px;
+      border-radius: 15px;
+      background: var(--dark);
+      min-width: 0;
+    }
+
+    #ayclt-radio-player .ayclt-card-label {
+      color: #a9b7ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    #ayclt-radio-player .ayclt-info-title {
+      color: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 7px;
+      overflow-wrap: anywhere;
+    }
+
+    #ayclt-radio-player .ayclt-info-description {
+      color: #c5c5d0;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    #ayclt-radio-player .ayclt-info-time {
+      color: #a9b7ff;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    #ayclt-radio-player .ayclt-recent {
+      margin-top: 20px;
+      padding: 21px;
+      border-radius: 15px;
+      background: var(--dark);
+    }
+
+    #ayclt-radio-player .ayclt-recent-heading {
+      color: #a9b7ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    #ayclt-radio-player .ayclt-track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      min-width: 0;
+    }
+
+    #ayclt-radio-player .ayclt-track:last-child {
+      border-bottom: 0;
+    }
+
+    #ayclt-radio-player .ayclt-track img {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: #343044;
+    }
+
+    #ayclt-radio-player .ayclt-track-text {
+      min-width: 0;
+    }
+
+    #ayclt-radio-player .ayclt-track-title {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    #ayclt-radio-player .ayclt-track-artist {
+      color: #aaaabd;
+      font-size: 12px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    #ayclt-radio-player .ayclt-empty {
+      color: #aaaabd;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      #ayclt-radio-player .ayclt-player {
+        padding: 18px;
+      }
+
+      #ayclt-radio-player .ayclt-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      #ayclt-radio-player .ayclt-artwork {
+        max-width: 250px;
+        margin: 0 auto;
+      }
+
+      #ayclt-radio-player .ayclt-song-information {
+        text-align: center;
+      }
+
+      #ayclt-radio-player .ayclt-controls {
+        justify-content: center;
+      }
+
+      #ayclt-radio-player .ayclt-station-wrap {
+        text-align: center;
+      }
+
+      #ayclt-radio-player .ayclt-station {
+        max-width: 100%;
+      }
+
+      #ayclt-radio-player .ayclt-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #ayclt-radio-player .ayclt-brand {
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <section class="ayclt-player">
+    <div class="ayclt-brand">
+      <div>
+        <h2 id="ayclt-brand-station">91.3 Ayclt FM</h2>
+        <p>La Marque Texas #1 Hit Music Station</p>
+      </div>
+      <div class="ayclt-live-indicator">
+        <span class="ayclt-live-dot"></span>
+        ON AIR
+      </div>
+    </div>
+
+    <div class="ayclt-main">
+      <img
+        id="ayclt-artwork"
+        class="ayclt-artwork"
+        alt="Now playing album artwork"
+        src="https://radio.913aycltfm.com/static/img/default.png"
+      >
+
+      <div class="ayclt-song-information">
+        <div class="ayclt-now-label">NOW PLAYING</div>
+        <h3 id="ayclt-song-title" class="ayclt-song-title">Loading song...</h3>
+        <p id="ayclt-song-artist" class="ayclt-song-artist">91.3 Ayclt FM</p>
+
+        <div class="ayclt-controls">
+          <button
+            type="button"
+            id="ayclt-play-button"
+            class="ayclt-play"
+            aria-label="Play radio"
+          >▶</button>
+
+          <div class="ayclt-volume-wrap">
+            <span aria-hidden="true">🔊</span>
+            <input
+              id="ayclt-volume"
+              class="ayclt-volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.8"
+              aria-label="Volume"
+            >
+          </div>
+        </div>
+
+        <div class="ayclt-station-wrap">
+          <label for="ayclt-station-select">SELECT YOUR STATION</label>
+          <select id="ayclt-station-select" class="ayclt-station">
+            <option value="main">91.3 Ayclt FM</option>
+            <option value="hd2">91.3 Ayclt FM HD2</option>
+            <option value="hd3">91.3 Ayclt FM HD3</option>
+            <option value="hd4">91.3 Ayclt FM HD4</option>
+          </select>
+        </div>
+
+        <div id="ayclt-status" class="ayclt-status" aria-live="polite">
+          Ready to play.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ayclt-info-grid">
+    <section class="ayclt-info-card">
+      <div class="ayclt-card-label">ON AIR</div>
+      <h3 id="ayclt-onair-title" class="ayclt-info-title">Checking schedule...</h3>
+      <p id="ayclt-onair-dj" class="ayclt-info-description">Loading DJ information...</p>
+      <div id="ayclt-onair-time" class="ayclt-info-time"></div>
+    </section>
+
+    <section class="ayclt-info-card">
+      <div class="ayclt-card-label">UP NEXT</div>
+      <h3 id="ayclt-upnext-title" class="ayclt-info-title">91.3 Ayclt FM</h3>
+      <p id="ayclt-upnext-description" class="ayclt-info-description">La Marque Texas #1 Hit Music Station</p>
+      <div id="ayclt-upnext-time" class="ayclt-info-time"></div>
+    </section>
+  </div>
+
+  <section class="ayclt-recent">
+    <div class="ayclt-recent-heading">RECENTLY PLAYED</div>
+    <div id="ayclt-recent-list">
+      <div class="ayclt-empty">Loading recently played tracks...</div>
+    </div>
+  </section>
+
+  <audio id="ayclt-audio" preload="none"></audio>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const API_BASE = "https://radio.913aycltfm.com";
+
+      const STATIONS = {
+        main: {
+          name: "91.3 Ayclt FM",
+          slug: "91.3_ayclt_fm"
+        },
+        hd2: {
+          name: "91.3 Ayclt FM HD2",
+          slug: "91.3_ayclt_fm_hd2"
+        },
+        hd3: {
+          name: "91.3 Ayclt FM HD3",
+          slug: "91.3_ayclt_fm_hd3"
+        },
+        hd4: {
+          name: "91.3 Ayclt FM HD4",
+          slug: "91.3_ayclt_fm_hd4"
+        }
+      };
+
+      const root = document.getElementById("ayclt-radio-player");
+      if (!root || root.dataset.initialized === "true") return;
+      root.dataset.initialized = "true";
+
+      const $ = (id) => root.querySelector("#" + id);
+
+      const audio = $("ayclt-audio");
+      const playButton = $("ayclt-play-button");
+      const volumeSlider = $("ayclt-volume");
+      const stationSelect = $("ayclt-station-select");
+
+      let selectedStation = "main";
+      let nowPlayingTimer = null;
+      let scheduleTimer = null;
+      let requestVersion = 0;
+
+      const DEFAULT_ART = "https://radio.913aycltfm.com/static/img/default.png";
+
+      function getNowPlayingUrl(station) {
+        return API_BASE + "/api/nowplaying/" +
+          encodeURIComponent(STATIONS[station].slug);
+      }
+
+      function getScheduleUrl(station) {
+        return API_BASE + "/api/station/" +
+          encodeURIComponent(STATIONS[station].slug) + "/schedule";
+      }
+
+      function getStreamUrl(station) {
+        return API_BASE + "/listen/" +
+          encodeURIComponent(STATIONS[station].slug) + "/website";
+      }
+
+      async function fetchJSON(url) {
+        const response = await fetch(url, {
+          method: "GET",
+          cache: "no-store",
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        return response.json();
+      }
+
+      function setStatus(message) {
+        $("ayclt-status").textContent = message;
+      }
+
+      function getArtwork(song) {
+        return song && song.art ? song.art : DEFAULT_ART;
+      }
+
+      function setArtwork(url) {
+        $("ayclt-artwork").src = url || DEFAULT_ART;
+      }
+
+      function formatTime(value) {
+        if (!value) return "";
+
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      function renderRecent(history) {
+        const container = $("ayclt-recent-list");
+        container.replaceChildren();
+
+        const tracks = Array.isArray(history) ? history.slice(0, 5) : [];
+
+        if (!tracks.length) {
+          const empty = document.createElement("div");
+          empty.className = "ayclt-empty";
+          empty.textContent = "No recently played tracks available.";
+          container.appendChild(empty);
+          return;
+        }
+
+        tracks.forEach((item) => {
+          const song = item.song || item;
+          const row = document.createElement("div");
+          row.className = "ayclt-track";
+
+          const image = document.createElement("img");
+          image.src = getArtwork(song);
+          image.alt = "Track artwork";
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = DEFAULT_ART;
+          };
+
+          const textWrap = document.createElement("div");
+          textWrap.className = "ayclt-track-text";
+
+          const title = document.createElement("div");
+          title.className = "ayclt-track-title";
+          title.textContent = song.title || "Unknown title";
+
+          const artist = document.createElement("div");
+          artist.className = "ayclt-track-artist";
+          artist.textContent = song.artist || "Unknown artist";
+
+          textWrap.append(title, artist);
+          row.append(image, textWrap);
+          container.appendChild(row);
+        });
+      }
+
+      async function updateNowPlaying() {
+        const version = requestVersion;
+        const station = selectedStation;
+
+        try {
+          const response = await fetchJSON(getNowPlayingUrl(station));
+
+          if (version !== requestVersion || station !== selectedStation) return;
+
+          const data = Array.isArray(response) ? response[0] : response;
+          if (!data) throw new Error("No station data returned");
+
+          const now = data.now_playing || {};
+          const song = now.song || {};
+
+          $("ayclt-song-title").textContent =
+            song.title || "No song information available";
+
+          $("ayclt-song-artist").textContent =
+            song.artist || STATIONS[station].name;
+
+          setArtwork(getArtwork(song));
+
+          const streamer =
+            (data.live && data.live.streamer_name) || "";
+
+          if (now.is_live && streamer) {
+            setStatus("Live now with " + streamer);
+          } else if (now.is_online === false || data.is_online === false) {
+            setStatus("Station is currently offline.");
+          } else {
+            setStatus("Streaming " + STATIONS[station].name);
+          }
+
+          renderRecent(data.song_history || []);
+
+          // Use live DJ information as a fallback if the schedule
+          // does not currently identify a streamer.
+          if (streamer) {
+            $("ayclt-onair-dj").dataset.liveDj = streamer;
+          } else {
+            delete $("ayclt-onair-dj").dataset.liveDj;
+          }
+
+        } catch (error) {
+          if (version !== requestVersion) return;
+
+          console.error("Now Playing API error:", error);
+          $("ayclt-song-title").textContent = "Song information unavailable";
+          $("ayclt-song-artist").textContent = STATIONS[station].name;
+          setArtwork(DEFAULT_ART);
+          $("ayclt-recent-list").textContent =
+            "Unable to load recently played tracks.";
+          setStatus("Unable to load Now Playing information. Retrying...");
+        }
+      }
+
+      function getEventStart(event) {
+        if (event.start_timestamp) {
+          return Number(event.start_timestamp) * 1000;
+        }
+        return event.start ? new Date(event.start).getTime() : NaN;
+      }
+
+      function getEventEnd(event) {
+        if (event.end_timestamp) {
+          return Number(event.end_timestamp) * 1000;
+        }
+        return event.end ? new Date(event.end).getTime() : NaN;
+      }
+
+      function eventName(event) {
+        return event.title || event.name || "Scheduled programming";
+      }
+
+      async function updateSchedule() {
+        const version = requestVersion;
+        const station = selectedStation;
+
+        try {
+          const schedule = await fetchJSON(getScheduleUrl(station));
+
+          if (version !== requestVersion || station !== selectedStation) return;
+
+          const events = Array.isArray(schedule) ? schedule : [];
+          const now = Date.now();
+
+          const currentEvent = events.find((event) => {
+            if (event.is_now === true) return true;
+
+            const start = getEventStart(event);
+            const end = getEventEnd(event);
+
+            return Number.isFinite(start) &&
+              Number.isFinite(end) &&
+              start <= now &&
+              end > now;
+          });
+
+          const upcomingEvents = events
+            .filter((event) => {
+              const start = getEventStart(event);
+              return Number.isFinite(start) && start > now;
+            })
+            .sort((a, b) => getEventStart(a) - getEventStart(b));
+
+          if (currentEvent) {
+            $("ayclt-onair-title").textContent = eventName(currentEvent);
+
+            const dj = currentEvent.type === "streamer"
+              ? (currentEvent.name || currentEvent.title || "")
+              : (currentEvent.type === "playlist" ? "Scheduled playlist" : "");
+
+            $("ayclt-onair-dj").textContent =
+              dj ? dj : "Currently scheduled on " + STATIONS[station].name;
+
+            const start = formatTime(currentEvent.start);
+            const end = formatTime(currentEvent.end);
+
+            $("ayclt-onair-time").textContent =
+              start && end ? start + " – " + end : "";
+
+          } else {
+            $("ayclt-onair-title").textContent = STATIONS[station].name;
+            const liveDj = $("ayclt-onair-dj").dataset.liveDj;
+
+            $("ayclt-onair-dj").textContent =
+              liveDj ? "Live with " + liveDj : "La Marque Texas #1 Hit Music Station";
+
+            $("ayclt-onair-time").textContent = "";
+          }
+
+          if (upcomingEvents.length) {
+            const next = upcomingEvents[0];
+
+            $("ayclt-upnext-title").textContent = eventName(next) || STATIONS[station].name;
+
+            $("ayclt-upnext-description").textContent =
+              next.type === "streamer"
+                ? "Coming up on " + STATIONS[station].name
+                : "Coming up on " + STATIONS[station].name;
+
+            $("ayclt-upnext-time").textContent =
+              "Starts at " + formatTime(next.start);
+
+          } else {
+            $("ayclt-upnext-title").textContent = STATIONS[station].name;
+            $("ayclt-upnext-description").textContent = "La Marque Texas #1 Hit Music Station";
+            $("ayclt-upnext-time").textContent = "";
+          }
+
+        } catch (error) {
+          if (version !== requestVersion) return;
+
+          console.error("Schedule API error:", error);
+          $("ayclt-onair-title").textContent = "Schedule unavailable";
+          $("ayclt-onair-dj").textContent = "Unable to load station schedule.";
+          $("ayclt-onair-time").textContent = "";
+          $("ayclt-upnext-title").textContent = STATIONS[station].name;
+          $("ayclt-upnext-description").textContent = "La Marque Texas #1 Hit Music Station";
+          $("ayclt-upnext-time").textContent = "";
+        }
+      }
+
+      function startRefreshTimers() {
+        clearInterval(nowPlayingTimer);
+        clearInterval(scheduleTimer);
+
+        nowPlayingTimer = setInterval(updateNowPlaying, 15000);
+        scheduleTimer = setInterval(updateSchedule, 60000);
+      }
+
+      async function changeStation(station) {
+        if (!STATIONS[station]) return;
+
+        selectedStation = station;
+        $("ayclt-brand-station").textContent = STATIONS[station].name;
+        requestVersion++;
+
+        audio.pause();
+        audio.src = getStreamUrl(station);
+        audio.load();
+
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Play radio");
+
+        $("ayclt-song-title").textContent = "Loading song...";
+        $("ayclt-song-artist").textContent = STATIONS[station].name;
+        $("ayclt-onair-title").textContent = STATIONS[station].name;
+        $("ayclt-onair-dj").textContent = "Loading DJ information...";
+        $("ayclt-onair-time").textContent = "";
+        $("ayclt-upnext-title").textContent = STATIONS[station].name;
+        $("ayclt-upnext-description").textContent = "La Marque Texas #1 Hit Music Station";
+        $("ayclt-upnext-time").textContent = "";
+        $("ayclt-recent-list").textContent = "Loading recently played tracks...";
+        setArtwork(DEFAULT_ART);
+        setStatus("Ready to play " + STATIONS[station].name + ".");
+
+        await Promise.all([
+          updateNowPlaying(),
+          updateSchedule()
+        ]);
+
+        startRefreshTimers();
+      }
+
+      playButton.addEventListener("click", async () => {
+        if (audio.paused) {
+          try {
+            if (!audio.src) {
+              audio.src = getStreamUrl(selectedStation);
+            }
+
+            setStatus("Connecting to " + STATIONS[selectedStation].name + "...");
+            await audio.play();
+
+            playButton.textContent = "Ⅱ";
+            playButton.setAttribute("aria-label", "Pause radio");
+            setStatus("Now playing " + STATIONS[selectedStation].name);
+
+          } catch (error) {
+            console.error("Audio playback error:", error);
+            setStatus("Unable to start playback. Please try again.");
+          }
+        } else {
+          audio.pause();
+          playButton.textContent = "▶";
+          playButton.setAttribute("aria-label", "Play radio");
+          setStatus("Playback paused.");
+        }
+      });
+
+      audio.addEventListener("playing", () => {
+        playButton.textContent = "Ⅱ";
+        playButton.setAttribute("aria-label", "Pause radio");
+        setStatus("Now playing " + STATIONS[selectedStation].name);
+      });
+
+      audio.addEventListener("pause", () => {
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Play radio");
+      });
+
+      audio.addEventListener("waiting", () => {
+        setStatus("Buffering audio...");
+      });
+
+      audio.addEventListener("error", () => {
+        setStatus("Audio stream error. Please try playing again.");
+      });
+
+      volumeSlider.addEventListener("input", () => {
+        audio.volume = Number(volumeSlider.value);
+      });
+
+      stationSelect.addEventListener("change", () => {
+        changeStation(stationSelect.value);
+      });
+
+      audio.volume = Number(volumeSlider.value);
+      audio.src = getStreamUrl(selectedStation);
+
+      changeStation(selectedStation);
+    })();
+  </script>
+</div>
